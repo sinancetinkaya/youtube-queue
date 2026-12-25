@@ -1,5 +1,7 @@
 **YouTube Queue** lets you build a watch-next queue from any YouTube link and play through it without losing your place.
 
+![YouTube Queue popup](screenshot_1.png)
+
 ### Features
 - **Right-click queuing:** Add or remove YouTube watch, Shorts, and `youtu.be` links directly from the context menu.
 - **Popup queue manager:** Paste URLs manually, remove individual items, drag and drop rows using the `⋮` handle to reorder, or clear the entire queue with one click.
@@ -10,4 +12,4 @@
 ### Privacy & Data Collection
 All queue items, playback state, and settings are stored locally in your browser (`browser.storage.local`). No personal data or browsing history is transmitted to external servers.
 
-![YouTube Queue popup](screenshot_1.png)
+
