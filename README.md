@@ -1,5 +1,3 @@
-## Queue YouTube links from the right-click menu, reorder or clear them in a popup, and play videos sequentially with live play/pause controls.
-
 **YouTube Queue** lets you build a watch-next queue from any YouTube link and play through it without losing your place.
 
 ### Features
