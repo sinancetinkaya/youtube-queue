@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YouTube Queue</title>
+  <style>
+    body {
+      width: 380px;
+      margin: 0;
+      padding: 12px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #141414;
+      color: #f1f1f1;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0;
+    }
+    .btn-clear {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #3a3a3a;
+      background: #222;
+      color: #e0e0e0;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-clear:hover {
+      background: #333;
+    }
+    .add-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      background: #222;
+      color: #fff;
+      font-size: 12px;
+    }
+    button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-add {
+      background: #cc0000;
+      color: #fff;
+    }
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-item-play {
+      background: #2b7a0b;
+      color: #fff;
+    }
+    .btn-remove {
+      background: #333;
+      color: #f1f1f1;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 6px;
+      border-bottom: 1px solid #262626;
+      border-left: 3px solid transparent;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    li.playing {
+      background: #1f2f1f;
+      border-left-color: #4caf50;
+    }
+    li.playing .url {
+      color: #ffffff;
+      font-weight: 600;
+    }
+    li.drag-over {
+      border-top: 2px solid #4caf50;
+    }
+    li.dragging {
+      opacity: 0.5;
+    }
+    .drag-handle {
+      cursor: grab;
+      color: #888;
+      user-select: none;
+      padding: 0 1px;
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+    .url {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #ddd;
+    }
+    .status {
+      font-size: 11px;
+      color: #ff8a80;
+      min-height: 16px;
+      margin-top: 6px;
+    }
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #262626;
+      font-size: 11px;
+      color: #ccc;
+    }
+    .options-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .transport-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #262626;
+    }
+    .btn-transport {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 36px;
+      padding: 0;
+      border-radius: 8px;
+      background: #262626;
+      color: #f1f1f1;
+    }
+    .btn-transport:hover {
+      background: #363636;
+    }
+    .btn-transport.btn-transport-play {
+      width: 48px;
+      background: #2b7a0b;
+      color: #fff;
+    }
+    .btn-transport.btn-transport-play:hover {
+      background: #35940e;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>YouTube Queue</h1>
+    <button id="clearBtn" class="btn-clear" type="button">Clear Queue</button>
+  </div>
+
+  <div class="add-row">
+    <input id="urlInput" type="url" placeholder="Paste YouTube URL..." />
+    <button id="addBtn" class="btn-add" type="button">Add</button>
+  </div>
+
+  <ul id="queueList"></ul>
+  <div id="status" class="status"></div>
+
+  <div class="options-row">
+    <label>
+      <input id="autoPauseToggle" type="checkbox" />
+      Auto-pause on tab switch
+    </label>
+  </div>
+
+  <div class="transport-bar" aria-label="Queue playback controls">
+    <button id="prevBtn" class="btn-transport" type="button" title="Previous" aria-label="Previous">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+      </svg>
+    </button>
+    <button id="playBtn" class="btn-transport btn-transport-play" type="button" title="Play Queue" aria-label="Play Queue">
+      <svg id="playBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </button>
+    <button id="nextBtn" class="btn-transport" type="button" title="Next" aria-label="Next">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
