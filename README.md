@@ -1,6 +1,6 @@
 **YouTube Queue** lets you build a watch-next queue from any YouTube link and play through it without losing your place.
 
-![YouTube Queue popup](screenshot_1.png)
+![YouTube Queue popup](screenshot_1.png) ![YouTube Queue popup](screenshot_2.png)
 
 ### Features
 - **Right-click queuing:** Add or remove YouTube watch, Shorts, and `youtu.be` links directly from the context menu.
